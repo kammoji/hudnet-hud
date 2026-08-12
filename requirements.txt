@@ -1,0 +1,2 @@
+urllib3>=2.0.0
+# We will append ticket handling API libraries (like jira or requests) here next!
