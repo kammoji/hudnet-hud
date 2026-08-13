@@ -33,7 +33,7 @@ end
 # Unset irrelevant variables.
 deactivate nondestructive
 
-set -gx VIRTUAL_ENV /home/ad/lxhome/j/jkammone/Linux/projects/hudnet-hud/.venv
+set -gx VIRTUAL_ENV /home/ad/lxhome/j/jkammone/Linux/bin/hudnet-hud/.venv
 
 set -gx _OLD_VIRTUAL_PATH $PATH
 set -gx PATH "$VIRTUAL_ENV/"bin $PATH

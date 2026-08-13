@@ -1,4 +1,4 @@
-#!/home/ad/lxhome/j/jkammone/Linux/projects/hudnet-hud/.venv/bin/python3
+#!/home/ad/lxhome/j/jkammone/Linux/bin/hudnet-hud/.venv/bin/python3
 # -*- coding: utf-8 -*-
 import re
 import sys

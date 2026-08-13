@@ -54,7 +54,7 @@ ${voffset 10}
 ${alignc}${color1}${font Neuropol:size=11}HUDNET // YLE DATA${font}
 ${voffset 6}
 # Execute the python script dynamically every 5 minutes (300 seconds)
-${execi 300 python3 /home/ad/lxhome/j/jkammone/Linux/projects/hudnet-hud/scripts/fetch_yle.py}
+${execi 300 python3 /home/jkammone/bin/hudnet-hud/scripts/fetch_yle.py}
 # Read the cached string output instantly using a clean compact block font
 ${color1}${font Share Tech Mono:size=9:bold}${execi 5 cat /tmp/yle_headlines.txt 2>/dev/null || echo "> POLLING FEED..."}${font}
 ${voffset 10}
