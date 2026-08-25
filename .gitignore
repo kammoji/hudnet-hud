@@ -1,0 +1,20 @@
+# === Python Environment & Builds ===
+.venv/
+venv/
+ENV/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# === Local Runtime & Configuration ===
+.conkyrc
+/tmp/yle_headlines.txt
+
+# === System & OS Junk ===
+.DS_Store
+Thumbs.db
+*.swp
+*~
