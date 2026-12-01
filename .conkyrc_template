@@ -1,16 +1,18 @@
 conky.config = {
     alignment = 'top_right',
     background = true,
-    cpu_avg_samples = 2,
+    cpu_avg_samples = 4,
     default_color = 'E0E0E0',
     color1 = 'E0E0E0',
     color2 = 'E0E0E0',
     color3 = 'FFB000',
-    font = 'Orbitron:size=11:bold',
+    -- Tiny default font: spacer and rule lines then cost (almost) no height.
+    -- Every visible line sets its own font explicitly.
+    font = 'Chakra Petch:size=1',
     gap_x = 30,
     gap_y = 50,
     minimum_width = 240,
-    net_avg_samples = 2,
+    net_avg_samples = 4,
     no_buffers = true,
     out_to_console = false,
     out_to_stderr = false,
@@ -25,38 +27,50 @@ conky.config = {
     own_window_hints = 'undecorated,below,sticky,skip_taskbar,skip_pager',
     double_buffer = true,
     
-    update_interval = 1.0,
+    -- 0.25s keeps hover feedback snappy (~0.5% of one core in testing).
+    -- cpu/net_avg_samples = 4 keeps readings averaged over ~1s at this rate.
+    update_interval = 0.25,
     use_xft = true,
+
+    -- CLICKABLE LAYER: header links + wrapped Yle headlines (scripts/hud.lua)
+    lua_load = '~/scripts/hud.lua',
+    lua_draw_hook_post = 'hud_draw',
+    lua_mouse_hook = 'conky_hud_mouse',
 }
 
+-- Layout notes (kept out of conky.text, where # comment lines are awkward):
+--  * Header (title + clickable links) and the headlines + closing rule are
+--    drawn by hud.lua into space reserved by ${lua_parse hud_spacer ...}.
+--  * The default font is tiny, so spacer/rule lines are as tall as their content.
+--    Spacing uses standalone ${voffset N} lines: a voffset on a line that also
+--    switches font is drawn but NOT counted in the window height (conky 1.19).
+--  * fetch_yle.py runs every 300s via the execi on the YLE DATA line
+--    (it prints nothing, so it takes no extra line).
 conky.text = [[
-${alignc}${color1}${font Orbitron:size=13:bold}HUDNET // SYS-CORE${font}
-${alignc}${color1}${font Orbitron:size=9:bold}github.com/kammoji${font}
-${alignc}${color1}${font Orbitron:size=9:bold}Powered by Conky${font}
-${voffset 4}
-${alignc}${color1}${font Orbitron:size=19:bold}${time %H:%M:%S}${font}
-${alignc}${color1}${font Orbitron:size=9:bold}${time %A, %d %B}${font}
-${voffset 4}
-${color1}${hr 3}
-${voffset 8}
-# CPU Block
-${if_match ${cpu cpu0} >= 90}${color3}${else}${color1}${endif}${font Orbitron:size=11:bold}CPU: ${cpu cpu0}%
-${font Orbitron:size=12}${cpubar cpu0 8,150}${font}
-${voffset 2}${font Orbitron:size=9:bold}C1: ${cpu cpu1}% ${alignr}C2: ${cpu cpu2}%${font}
-${voffset 10}
-# MEM Block
-${if_match ${memperc} >= 90}${color3}${else}${color1}${endif}${font Orbitron:size=11:bold}MEM: ${memperc}%
-${font Orbitron:size=12}${membar 8,150}${font}
-${voffset 2}${font Orbitron:size=9:bold}USED: ${mem} ${alignr}MAX: ${memmax}${font}
-${voffset 10}
-${color1}${hr 3}
-${voffset 10}
-${alignc}${color1}${font Orbitron:size=12:bold}HUDNET // YLE DATA${font}
+${lua_parse hud_spacer header}
+${voffset 2}
+${alignc}${color1}${font Chakra Petch:size=22:bold}${time %H:%M:%S}${font}
+${alignc}${color1}${font Chakra Petch:size=10:bold}${time %A, %d %B %Y}${font}
 ${voffset 6}
-# Execute the python script dynamically every 5 minutes (300 seconds)
-${execi 300 python3 ~/scripts/fetch_yle.py}
-# Read the cached string output instantly using a clean compact block font
-${color1}${font Share Tech Mono:size=10:bold}${execi 5 cat /tmp/yle_headlines.txt 2>/dev/null || echo "> POLLING FEED..."}${font}
-${voffset 10}
 ${color1}${hr 3}
+${voffset 6}
+${if_match ${cpu cpu0} >= 90}${color3}${else}${color1}${endif}${font Chakra Petch:size=12:bold}CPU: ${cpu cpu0}%
+${voffset 2}
+${font Chakra Petch:size=8}${cpubar cpu0 8,150}${font}
+${voffset 2}
+${font Chakra Petch:size=10:bold}C1: ${cpu cpu1}% ${alignr}C2: ${cpu cpu2}%${font}
+${voffset 6}
+${color1}${hr 3}
+${voffset 6}
+${if_match ${memperc} >= 90}${color3}${else}${color1}${endif}${font Chakra Petch:size=12:bold}MEM: ${memperc}%
+${voffset 2}
+${font Chakra Petch:size=8}${membar 8,150}${font}
+${voffset 2}
+${font Chakra Petch:size=10:bold}USED: ${mem} ${alignr}MAX: ${memmax}${font}
+${voffset 6}
+${color1}${hr 3}
+${voffset 6}
+${alignc}${color1}${font Chakra Petch:size=13:bold}HUDNET // YLE DATA${execi 300 python3 ~/scripts/fetch_yle.py}${font}
+${voffset 4}
+${lua_parse hud_spacer news}
 ]]

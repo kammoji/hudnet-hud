@@ -11,7 +11,7 @@ __pycache__/
 
 # === Local Runtime & Configuration ===
 .conkyrc
-/tmp/yle_headlines.txt
+/tmp/yle_headlines.tsv
 
 # === System & OS Junk ===
 .DS_Store
